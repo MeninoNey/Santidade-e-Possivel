@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Portal da Fé</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Montserrat',sans-serif;
+background:#050505;
+overflow-x:hidden;
+color:white;
+}
+
+/* ========================================= */
+/* FUNDO IGUAL A ARTE */
+/* ========================================= */
+
+.background{
+position:fixed;
+inset:0;
+z-index:-10;
+overflow:hidden;
+
+background:
+radial-gradient(circle at 15% 20%,
+rgba(255,245,230,1) 0%,
+rgba(255,235,210,.95) 18%,
+transparent 40%),
+
+radial-gradient(circle at 85% 18%,
+rgba(255,102,0,.95) 0%,
+rgba(255,80,0,.7) 15%,
+transparent 28%),
+
+radial-gradient(circle at 75% 75%,
+rgba(60,0,255,1) 0%,
+rgba(60,0,255,.8) 22%,
+transparent 42%),
+
+radial-gradient(circle at 40% 70%,
+rgba(180,120,255,.45) 0%,
+transparent 30%),
+
+linear-gradient(
+135deg,
+#fff4ea 0%,
+#ffe4cf 20%,
+#ffb07c 38%,
+#9f6bff 62%,
+#3600ff 82%,
+#1500a8 100%
+);
+}
+
+/* ONDA */
+
+.gradient-wave{
+position:absolute;
+width:160%;
+height:160%;
+top:-30%;
+left:-30%;
+
+background:
+conic-gradient(
+from 90deg,
+rgba(255,255,255,.12),
+rgba(255,130,0,.3),
+rgba(130,0,255,.35),
+rgba(50,0,255,.4),
+rgba(255,255,255,.12)
+);
+
+filter:blur(160px);
+opacity:.9;
+
+animation:waveMove 20s ease-in-out infinite;
+}
+
+@keyframes waveMove{
+
+0%{
+transform:
+rotate(0deg)
+scale(1)
+translate(0px,0px);
+}
+
+25%{
+transform:
+rotate(90deg)
+scale(1.08)
+translate(40px,-20px);
+}
+
+50%{
+transform:
+rotate(180deg)
+scale(1.12)
+translate(-30px,20px);
+}
+
+75%{
+transform:
+rotate(270deg)
+scale(1.06)
+translate(20px,40px);
+}
+
+100%{
+transform:
+rotate(360deg)
+scale(1)
+translate(0px,0px);
+}
+
+}
+
+/* BRILHOS */
+
+.glow{
+position:absolute;
+border-radius:50%;
+filter:blur(120px);
+mix-blend-mode:screen;
+opacity:.8;
+transition:transform .2s linear;
+}
+
+.glow1{
+width:550px;
+height:550px;
+background:#2900ff;
+left:-120px;
+bottom:-120px;
+}
+
+.glow2{
+width:420px;
+height:420px;
+background:#ff6200;
+right:-100px;
+top:-100px;
+}
+
+.glow3{
+width:350px;
+height:350px;
+background:#ffffff;
+left:35%;
+top:35%;
+opacity:.18;
+}
+
+/* FORMAS */
+
+.shape{
+position:absolute;
+backdrop-filter:blur(10px);
+opacity:.8;
+animation:floatShape 12s ease-in-out infinite;
+}
+
+.shape1{
+width:260px;
+height:260px;
+
+background:linear-gradient(
+135deg,
+rgba(255,120,0,.95),
+rgba(255,60,0,.55)
+);
+
+top:-60px;
+right:180px;
+
+border-radius:30px;
+
+transform:rotate(35deg);
+}
+
+.shape2{
+width:220px;
+height:220px;
+border-radius:50%;
+
+background:radial-gradient(
+circle,
+rgba(255,160,120,.9),
+rgba(255,60,0,.5)
+);
+
+top:120px;
+right:40px;
+}
+
+.shape3{
+width:0;
+height:0;
+
+border-left:220px solid transparent;
+border-right:220px solid transparent;
+border-top:340px solid rgba(40,0,255,.8);
+
+bottom:-160px;
+left:-180px;
+
+filter:blur(10px);
+
+animation-delay:3s;
+}
+
+@keyframes floatShape{
+
+0%{
+transform:
+translateY(0px)
+rotate(0deg);
+}
+
+50%{
+transform:
+translateY(-25px)
+rotate(5deg);
+}
+
+100%{
+transform:
+translateY(0px)
+rotate(0deg);
+}
+
+}
+
+/* PARTÍCULAS */
+
+.particle{
+position:absolute;
+width:5px;
+height:5px;
+background:white;
+border-radius:50%;
+opacity:.5;
+animation:particle 10s linear infinite;
+}
+
+@keyframes particle{
+
+0%{
+transform:translateY(0px);
+opacity:0;
+}
+
+50%{
+opacity:.7;
+}
+
+100%{
+transform:translateY(-120vh);
+opacity:0;
+}
+
+}
+
+/* NAVBAR */
+
+nav{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+padding:22px 60px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+z-index:1000;
+
+background:rgba(0,0,0,.18);
+backdrop-filter:blur(18px);
+
+border-bottom:1px solid rgba(255,255,255,.06);
+}
+
+.logo{
+font-size:28px;
+font-weight:900;
+letter-spacing:3px;
+
+background:linear-gradient(
+90deg,
+#fff,
+#d2bcff,
+#fff
+);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+nav ul{
+display:flex;
+gap:35px;
+list-style:none;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+opacity:.8;
+transition:.3s;
+}
+
+nav a:hover{
+opacity:1;
+}
+
+/* HERO */
+
+.hero{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:120px 8%;
+position:relative;
+}
+
+.hero-content{
+max-width:1000px;
+text-align:center;
+transform-style:preserve-3d;
+}
+
+.hero h1{
+font-size:90px;
+line-height:1;
+font-weight:900;
+margin-bottom:30px;
+
+background:linear-gradient(
+90deg,
+#fff,
+#cab2ff,
+#fff
+);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.hero p{
+font-size:22px;
+line-height:1.8;
+opacity:.82;
+margin-bottom:40px;
+}
+
+.btn{
+display:inline-block;
+padding:18px 42px;
+border-radius:999px;
+
+background:linear-gradient(
+90deg,
+#4f00ff,
+#ff6600
+);
+
+color:white;
+text-decoration:none;
+font-weight:700;
+
+transition:.4s;
+
+box-shadow:0 0 30px rgba(98,0,255,.45);
+}
+
+.btn:hover{
+transform:translateY(-6px) scale(1.05);
+box-shadow:0 0 60px rgba(255,94,0,.55);
+}
+
+/* SEÇÕES */
+
+section{
+padding:120px 10%;
+position:relative;
+}
+
+.title{
+font-size:58px;
+margin-bottom:20px;
+font-weight:800;
+}
+
+.subtitle{
+max-width:800px;
+line-height:1.9;
+opacity:.75;
+margin-bottom:60px;
+font-size:18px;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:30px;
+}
+
+.card{
+padding:40px;
+border-radius:35px;
+
+background:rgba(255,255,255,.05);
+
+border:1px solid rgba(255,255,255,.08);
+
+backdrop-filter:blur(25px);
+
+transition:.5s;
+
+transform-style:preserve-3d;
+}
+
+.card:hover{
+transform:
+translateY(-10px)
+rotateX(5deg)
+rotateY(-5deg)
+scale(1.02);
+
+background:rgba(255,255,255,.08);
+}
+
+.card h3{
+font-size:28px;
+margin-bottom:18px;
+}
+
+.card p{
+opacity:.75;
+line-height:1.8;
+}
+
+/* FRASE */
+
+.quote{
+font-size:48px;
+font-weight:700;
+text-align:center;
+line-height:1.6;
+max-width:1100px;
+margin:auto;
+}
+
+/* CRUZ */
+
+.cross{
+position:absolute;
+right:8%;
+top:50%;
+transform:translateY(-50%);
+font-size:180px;
+opacity:.08;
+animation:pulse 5s infinite;
+}
+
+@keyframes pulse{
+
+0%{
+transform:translateY(-50%) scale(1);
+opacity:.06;
+}
+
+50%{
+transform:translateY(-50%) scale(1.08);
+opacity:.12;
+}
+
+100%{
+transform:translateY(-50%) scale(1);
+opacity:.06;
+}
+
+}
+
+/* FOOTER */
+
+footer{
+padding:50px;
+text-align:center;
+opacity:.6;
+}
+
+/* RESPONSIVO */
+
+@media(max-width:900px){
+
+.hero h1{
+font-size:55px;
+}
+
+.title{
+font-size:40px;
+}
+
+.quote{
+font-size:32px;
+}
+
+nav{
+padding:20px;
+}
+
+nav ul{
+display:none;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- FUNDO -->
+
+<div class="background" id="background">
+
+<div class="gradient-wave"></div>
+
+<div class="glow glow1"></div>
+<div class="glow glow2"></div>
+<div class="glow glow3"></div>
+
+<div class="shape shape1"></div>
+<div class="shape shape2"></div>
+<div class="shape shape3"></div>
+
+</div>
+
+<!-- NAVBAR -->
+
+<nav>
+
+<div class="logo">
+✝ PORTAL DA FÉ
+</div>
+
+<ul>
+<li><a href="#inicio">Início</a></li>
+<li><a href="#sobre">Sobre</a></li>
+<li><a href="#santos">Santos</a></li>
+<li><a href="#adoracao">Adoração</a></li>
+</ul>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero" id="inicio">
+
+<div class="hero-content" id="hero">
+
+<h1>
+JESUS É O CAMINHO
+</h1>
+
+<p>
+Uma experiência digital católica moderna,
+inspirada na presença de Deus,
+adoração,
+juventude,
+louvor e evangelização.
+</p>
+
+<a href="#sobre" class="btn">
+ENTRAR
+</a>
+
+</div>
+
+<div class="cross">
+✝
+</div>
+
+</section>
+
+<!-- SOBRE -->
+
+<section id="sobre">
+
+<h2 class="title">
+A presença muda tudo
+</h2>
+
+<p class="subtitle">
+Quando Deus toca um coração,
+tudo muda.
+A verdadeira paz nasce na presença dEle.
+</p>
+
+<div class="cards">
+
+<div class="card">
+<h3>🙏 Oração</h3>
+<p>
+Fortaleça sua intimidade com Deus diariamente.
+</p>
+</div>
+
+<div class="card">
+<h3>🔥 Avivamento</h3>
+<p>
+Uma geração apaixonada por Jesus.
+</p>
+</div>
+
+<div class="card">
+<h3>⛪ Igreja</h3>
+<p>
+Vivendo a fé católica em comunhão.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- FRASE -->
+
+<section>
+
+<div class="quote">
+“Porque para Deus nada é impossível.”
+<br><br>
+Lucas 1:37
+</div>
+
+</section>
+
+<!-- SANTOS -->
+
+<section id="santos">
+
+<h2 class="title">
+Santos que inspiram
+</h2>
+
+<p class="subtitle">
+Conheça homens e mulheres
+que entregaram suas vidas totalmente a Deus.
+</p>
+
+<div class="cards">
+
+<div class="card">
+<h3>🌹 Santa Teresinha</h3>
+<p>
+A pequena via do amor e simplicidade.
+</p>
+</div>
+
+<div class="card">
+<h3>⚔ São Miguel</h3>
+<p>
+Proteção e batalha espiritual.
+</p>
+</div>
+
+<div class="card">
+<h3>🕊 São João Paulo II</h3>
+<p>
+Uma geração transformada pela santidade.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- ADORAÇÃO -->
+
+<section id="adoracao">
+
+<h2 class="title">
+Adoração ao Santíssimo
+</h2>
+
+<p class="subtitle">
+Silêncio.
+Presença.
+Céu.
+Jesus está aqui.
+</p>
+
+<div class="cards">
+
+<div class="card">
+<h3>✨ Presença</h3>
+<p>
+Momentos profundos diante de Jesus.
+</p>
+</div>
+
+<div class="card">
+<h3>🎶 Louvor</h3>
+<p>
+Música e adoração conectando corações ao céu.
+</p>
+</div>
+
+<div class="card">
+<h3>📖 Evangelho</h3>
+<p>
+A Palavra guiando cada passo da caminhada.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<footer>
+© 2026 • Portal da Fé • Católico
+</footer>
+
+<script>
+
+/* PARTÍCULAS */
+
+for(let i = 0; i < 40; i++){
+
+const particle = document.createElement("div");
+
+particle.classList.add("particle");
+
+particle.style.left = Math.random() * 100 + "vw";
+
+particle.style.animationDuration =
+(Math.random() * 10 + 8) + "s";
+
+particle.style.animationDelay =
+Math.random() * 5 + "s";
+
+document.body.appendChild(particle);
+
+}
+
+/* MOVIMENTO NO SCROLL */
+
+const background = document.getElementById("background");
+
+window.addEventListener("scroll", ()=>{
+
+let scroll = window.scrollY;
+
+background.style.transform =
+`translateY(${scroll * 0.12}px)`;
+
+});
+
+/* MOVIMENTO DO MOUSE */
+
+document.addEventListener("mousemove",(e)=>{
+
+const x =
+(window.innerWidth / 2 - e.clientX) / 25;
+
+const y =
+(window.innerHeight / 2 - e.clientY) / 25;
+
+document.querySelector(".glow1").style.transform =
+`translate(${x}px, ${y}px)`;
+
+document.querySelector(".glow2").style.transform =
+`translate(${-x}px, ${-y}px)`;
+
+document.querySelector(".glow3").style.transform =
+`translate(${x/2}px, ${y/2}px)`;
+
+document.getElementById("hero").style.transform =
+`rotateY(${-x/8}deg) rotateX(${y/8}deg)`;
+
+});
+
+/* CARDS 3D */
+
+const cards = document.querySelectorAll(".card");
+
+cards.forEach(card=>{
+
+card.addEventListener("mousemove",(e)=>{
+
+const rect = card.getBoundingClientRect();
+
+const x = e.clientX - rect.left;
+const y = e.clientY - rect.top;
+
+const rotateY =
+((x / rect.width) - 0.5) * 16;
+
+const rotateX =
+((y / rect.height) - 0.5) * -16;
+
+card.style.transform =
+`rotateY(${rotateY}deg)
+rotateX(${rotateX}deg)
+translateY(-8px)`;
+
+});
+
+card.addEventListener("mouseleave",()=>{
+
+card.style.transform =
+`rotateY(0deg) rotateX(0deg)`;
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
